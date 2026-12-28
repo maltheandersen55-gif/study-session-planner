@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Session Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+            color: #222;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+        }
+        h1 { color: #334e8a; }
+        input, button {
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        input { width: 65%; }
+        button {
+            background: #334e8a;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        li { padding: 10px; }
+        .done { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Study Session Planner</h1>
+    <p>Organise your tasks and keep track of your study goals.</p>
+
+    <h3>Add a study task</h3>
+    <input id="taskInput" placeholder="Enter a task...">
+    <button onclick="addTask()">Add task</button>
+
+    <h3>Your tasks</h3>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const task = input.value.trim();
+
+    if (!task) return;
+
+    const item = document.createElement("li");
+    item.textContent = task;
+    item.onclick = function() {
+        item.classList.toggle("done");
+    };
+
+    document.getElementById("taskList").appendChild(item);
+    input.value = "";
+}
+</script>
+</body>
+</html>
